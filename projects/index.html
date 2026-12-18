@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carlos Arellano Portfolio | Projects</title>
   <meta name="description" content="Explore portfolio projects Carlos Arellano has created or managed across web production, design, and strategy.">
@@ -45,18 +47,18 @@
     </div>
   </header>
 
-  <section id="production" class="cs" aria-labelledby="production-title">
+  <section id="production" class="cs" data-type="caseStudy" aria-labelledby="production-title">
     <div class="container">
       <header class="cs-head">
         <p class="eyebrow">Production</p>
-        <h2 class="cs-title" id="production-title">Paid Landing Page Overhaul</h2>
-        <p class="cs-lede">Justworks inherited 25 paid landing pages that were built fast and never optimized. We rebuilt them from scratch with a process that ships one new page a week.</p>
+        <h2 class="cs-title" data-field="title · Short text" id="production-title">Paid Landing Page Overhaul</h2>
+        <p class="cs-lede" data-field="summary · Long text">Justworks inherited 25 paid landing pages that were built fast and never optimized. We rebuilt them from scratch with a process that ships one new page a week.</p>
         <a class="cs-live" href="https://www.justworks.com/lp/justworks">View the live page<span class="sr-only">: Justworks paid landing page</span> <span aria-hidden="true">&#8599;</span></a>
       </header>
-      <div class="cs-stats"><div class="cs-stat"><span class="cs-stat-num">+46%</span><span class="cs-stat-label">IOs (conversions from leads), YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+28%</span><span class="cs-stat-label">Lead-to-IO rate, YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+14%</span><span class="cs-stat-label">Leads, YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+13%</span><span class="cs-stat-label">Click-to-lead rate, YoY</span></div></div>
+      <div class="cs-stats" data-field="metrics · Number (many)"><div class="cs-stat"><span class="cs-stat-num">+46%</span><span class="cs-stat-label">IOs (conversions from leads), YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+28%</span><span class="cs-stat-label">Lead-to-IO rate, YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+14%</span><span class="cs-stat-label">Leads, YoY</span></div><div class="cs-stat"><span class="cs-stat-num">+13%</span><span class="cs-stat-label">Click-to-lead rate, YoY</span></div></div>
       <div class="cs-grid">
         <div class="cs-body">
-          <dl class="cs-meta"><div><dt>Company</dt><dd>Justworks</dd></div><div><dt>Worked with</dt><dd>Paid, Content, Brand, Design, and Web Development teams</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>Task force formation</li><li>Weekly process design</li><li>Figma wireframes</li><li>Contentful builds</li><li>Cross-functional coordination</li></ul></dd></div></dl>
+          <dl class="cs-meta" data-field="details · JSON object"><div><dt>Company</dt><dd>Justworks</dd></div><div><dt>Worked with</dt><dd>Paid, Content, Brand, Design, and Web Development teams</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>Task force formation</li><li>Weekly process design</li><li>Figma wireframes</li><li>Contentful builds</li><li>Cross-functional coordination</li></ul></dd></div></dl>
           <h3>The challenge</h3>
           <p>When Justworks moved SEM in-house in late FY'24, we inherited 25 paid landing pages built quickly and without performance optimization in mind. From Q4'24 through Q2'25, the Paid, Website, and Content teams made incremental improvements (rewriting copy, rearranging modules, adding CTAs and social proof) and saw meaningful YoY conversion gains. But we'd hit a ceiling.</p>
           <p>The pages had three structural problems: too many of them, a weak design foundation, and no standard process for building or iterating on them. Incremental fixes couldn't solve foundational debt, so we overhauled them from scratch.</p>
@@ -68,7 +70,7 @@
           <p>We launched the new pages as A/B tests against the legacy versions. They significantly outperformed the originals, and we cut over completely. We're now confident enough in the process that remaining pages launch directly, without an A/B test first.</p>
           <p class="cs-callout"><strong>7 pages shipped</strong> and full cutover complete. YoY PEO campaign performance improved on every metric on nearly flat click volume (1% growth), and the process now scales across channels.</p>
         </div>
-        <figure class="cs-frame">
+        <figure class="cs-frame" data-field="screenshots · Media (many)">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div class="browser-url">justworks.com/lp/justworks</div></div>
             <div class="browser-view" id="shot-1">
@@ -82,18 +84,18 @@
     </div>
   </section>
 
-  <section id="design" class="cs cs-alt" aria-labelledby="design-title">
+  <section id="design" class="cs cs-alt" data-type="caseStudy" aria-labelledby="design-title">
     <div class="container">
       <header class="cs-head">
         <p class="eyebrow">Design</p>
-        <h2 class="cs-title" id="design-title">US-Based Contractors Launch</h2>
-        <p class="cs-lede">A new paid add-on needed its own product page, fast. I designed and built it end to end in about a week and a half.</p>
+        <h2 class="cs-title" data-field="title · Short text" id="design-title">US-Based Contractors Launch</h2>
+        <p class="cs-lede" data-field="summary · Long text">A new paid add-on needed its own product page, fast. I designed and built it end to end in about a week and a half.</p>
         <a class="cs-live" href="https://www.justworks.com/us-based-contractors">View the live page<span class="sr-only">: Justworks US-Based Contractors page</span> <span aria-hidden="true">&#8599;</span></a>
       </header>
-      <div class="cs-stats"><div class="cs-stat"><span class="cs-stat-num">~1.5 wks</span><span class="cs-stat-label">From ask to launch</span></div><div class="cs-stat"><span class="cs-stat-num">0</span><span class="cs-stat-label">New components for engineering</span></div><div class="cs-stat"><span class="cs-stat-num">1</span><span class="cs-stat-label">Existing layout reused</span></div></div>
+      <div class="cs-stats" data-field="metrics · Number (many)"><div class="cs-stat"><span class="cs-stat-num">~1.5 wks</span><span class="cs-stat-label">From ask to launch</span></div><div class="cs-stat"><span class="cs-stat-num">0</span><span class="cs-stat-label">New components for engineering</span></div><div class="cs-stat"><span class="cs-stat-num">1</span><span class="cs-stat-label">Existing layout reused</span></div></div>
       <div class="cs-grid">
         <div class="cs-body">
-          <dl class="cs-meta"><div><dt>Company</dt><dd>Justworks</dd></div><div><dt>Requested by</dt><dd>Product Marketing</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>End-to-end page production</li><li>Figma design</li><li>Contentful build</li><li>Copy and brand coordination</li><li>Launch strategy</li></ul></dd></div></dl>
+          <dl class="cs-meta" data-field="details · JSON object"><div><dt>Company</dt><dd>Justworks</dd></div><div><dt>Requested by</dt><dd>Product Marketing</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>End-to-end page production</li><li>Figma design</li><li>Contentful build</li><li>Copy and brand coordination</li><li>Launch strategy</li></ul></dd></div></dl>
           <h3>The ask</h3>
           <p>When Justworks began charging a fee for US-based contractor management, the business needed a page fast. What had been folded into the broader product offering now needed its own space: features, pricing, and clear positioning as an add-on to Justworks' PEO and Payroll products.</p>
           <p>Product Marketing asked me to design and build it end to end, with a hard deadline of about a week and a half.</p>
@@ -102,7 +104,7 @@
           <h3>The trade-off</h3>
           <p class="cs-callout">Brand assets weren't ready at launch, and the brand team had limited bandwidth. We launched without them and added the assets days later. Hitting the go-live date mattered more than waiting for polish.</p>
         </div>
-        <figure class="cs-frame">
+        <figure class="cs-frame" data-field="screenshots · Media (many)">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div class="browser-url">justworks.com/us-based-contractors</div></div>
             <div class="browser-view" id="shot-2">
@@ -116,18 +118,18 @@
     </div>
   </section>
 
-  <section id="strategy" class="cs" aria-labelledby="strategy-title">
+  <section id="strategy" class="cs" data-type="caseStudy" aria-labelledby="strategy-title">
     <div class="container">
       <header class="cs-head">
         <p class="eyebrow">Strategy</p>
-        <h2 class="cs-title" id="strategy-title">nyu.edu/students Refresh</h2>
-        <p class="cs-lede">Students used the pages under NYU's /students section but skipped the landing page itself. I led the data and research work to rebuild it around what they actually needed.</p>
+        <h2 class="cs-title" data-field="title · Short text" id="strategy-title">nyu.edu/students Refresh</h2>
+        <p class="cs-lede" data-field="summary · Long text">Students used the pages under NYU's /students section but skipped the landing page itself. I led the data and research work to rebuild it around what they actually needed.</p>
         <a class="cs-live" href="https://www.nyu.edu/students.html">View the live page<span class="sr-only">: NYU students page</span> <span aria-hidden="true">&#8599;</span></a>
       </header>
-      <div class="cs-stats"><div class="cs-stat"><span class="cs-stat-num">7</span><span class="cs-stat-label">Students in usability testing</span></div><div class="cs-stat"><span class="cs-stat-num">3</span><span class="cs-stat-label">Structures wireframed</span></div><div class="cs-stat"><span class="cs-stat-num">3</span><span class="cs-stat-label">Peer schools benchmarked</span></div></div>
+      <div class="cs-stats" data-field="metrics · Number (many)"><div class="cs-stat"><span class="cs-stat-num">7</span><span class="cs-stat-label">Students in usability testing</span></div><div class="cs-stat"><span class="cs-stat-num">3</span><span class="cs-stat-label">Structures wireframed</span></div><div class="cs-stat"><span class="cs-stat-num">3</span><span class="cs-stat-label">Peer schools benchmarked</span></div></div>
       <div class="cs-grid">
         <div class="cs-body">
-          <dl class="cs-meta"><div><dt>Organization</dt><dd>NYU Digital Communications, with Student Affairs</dd></div><div><dt>My role</dt><dd>Web Content Producer</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>Looker Studio analytics</li><li>Data-driven recommendations</li><li>Wireframe feedback</li><li>Stakeholder coordination</li><li>Icon design rationale</li><li>Editorial framework</li></ul></dd></div></dl>
+          <dl class="cs-meta" data-field="details · JSON object"><div><dt>Organization</dt><dd>NYU Digital Communications, with Student Affairs</dd></div><div><dt>My role</dt><dd>Web Content Producer</dd></div><div><dt>My contributions</dt><dd><ul class="chips"><li>Looker Studio analytics</li><li>Data-driven recommendations</li><li>Wireframe feedback</li><li>Stakeholder coordination</li><li>Icon design rationale</li><li>Editorial framework</li></ul></dd></div></dl>
           <h3>The problem</h3>
           <p>Analytics showed high traffic to subsections like the Academic Calendar, Tuition &amp; Fees, and Residence Halls, but the /students landing page had a high bounce rate and low time on page. Students arrived, found nothing useful, and left.</p>
           <h3>The research</h3>
@@ -137,7 +139,7 @@
           <p>We built the revised page in staging, got sign-off from key Student Affairs stakeholders, and launched. Afterward, I worked with our Art Director and UX Designer on custom icons for the four top navigation links, balancing new design with NYU Mobile branding standards.</p>
           <p>We also set up an editorial review process with semi-annual audits, content owner check-ins, and a regular keyword analysis cadence to keep the page relevant.</p>
         </div>
-        <figure class="cs-frame">
+        <figure class="cs-frame" data-field="screenshots · Media (many)">
           <div class="browser">
             <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div class="browser-url">nyu.edu/students</div></div>
             <div class="browser-view" id="shot-3">
@@ -151,25 +153,15 @@
     </div>
   </section>
 </main>
-<script>
-document.querySelectorAll('.shot-toggle').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var view = document.getElementById(btn.getAttribute('aria-controls'));
-    var frame = btn.closest('.cs-frame');
-    var open = btn.getAttribute('aria-expanded') === 'true';
-    btn.setAttribute('aria-expanded', String(!open));
-    btn.textContent = open ? 'Show full page' : 'Collapse';
-    view.classList.toggle('is-open', !open);
-    frame.classList.toggle('is-open', !open);
-    if (open) frame.scrollIntoView({ block: 'nearest' });
-  });
-});
-</script>
+<script src="/site.js" defer></script>
 
 <!--#footer-->
 <footer class="footer">
   <div class="container footer-row">
-    <a href="/" class="footer-logo">Carlos Arellano</a>
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Carlos Arellano</a>
+      <p class="footer-meta"><span class="pub-dot" aria-hidden="true"></span>Last published <time datetime="2026-12-17" id="last-published">Dec 17, 2026</time><span aria-hidden="true">·</span><span>Press <kbd>E</kbd> for Editor view</span></p>
+    </div>
     <ul class="footer-links">
       <li><a href="/">Home</a></li>
       <li><a href="/projects/">Projects</a></li>
@@ -181,5 +173,7 @@ document.querySelectorAll('.shot-toggle').forEach(function (btn) {
 </footer>
 <!--/footer-->
 
+<button type="button" class="cms-toggle" aria-pressed="false" title="Show this page's content model (shortcut: E)"><span class="cms-dot" aria-hidden="true"></span>Editor view</button>
+<script src="/cms.js" defer></script>
 </body>
 </html>

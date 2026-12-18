@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carlos Arellano Portfolio | Home</title>
   <meta name="description" content="Explore my work as a web production manager. Discover recent and past projects that illustrate my design and execution thinking and creative process.">
@@ -32,19 +34,19 @@
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" data-type="hero">
   <div class="container hero-inner">
     <div class="hero-text">
-    <p class="hero-kicker">Hi, I'm Carlos, a web production strategist in New York.</p>
-    <h1 class="heading-hero">I turn messy requests into content that ships on time.</h1>
-    <p class="hero-sub">I scope the work, build it in Contentful and AEM, and keep Design, Content, Brand, SEO, and Legal moving toward the same launch date. Previously on the web teams at Justworks and NYU.</p>
-    <ul class="hero-links">
+    <p class="hero-kicker" data-field="intro · Short text">Hi, I'm Carlos, a web production strategist in New York.</p>
+    <h1 class="heading-hero" data-field="headline · Short text">I turn messy requests into content that ships on time.</h1>
+    <p class="hero-sub" data-field="summary · Long text">I scope the work, build it in Contentful and AEM, and keep Design, Content, Brand, SEO, and Legal moving toward the same launch date. Previously on the web teams at Justworks and NYU.</p>
+    <ul class="hero-links" data-field="links · Reference (many)">
       <li><a href="#portfolio-home">See my work <span aria-hidden="true">&darr;</span></a></li>
       <li><a href="mailto:carellano96@gmail.com">Email me</a></li>
       <li><a href="https://www.linkedin.com/in/carlosarellano96/">LinkedIn</a></li>
     </ul>
     </div>
-    <img class="hero-photo" src="/images/carlos.jpg" alt="Carlos smiling in front of a pink cherry blossom tree on a sunny day" width="800" height="1000">
+    <div class="hero-photo-wrap" data-field="photo · Media"><img class="hero-photo" src="/images/carlos.jpg" alt="Carlos smiling in front of a pink cherry blossom tree on a sunny day" width="800" height="1000"></div>
   </div>
 </header>
 
@@ -56,14 +58,14 @@
         <p>Discover recent highlights from my portfolio.</p>
       </div>
       <div class="features">
-        <article class="feature">
-          <div class="feature-media">
+        <article class="feature" data-type="caseStudy">
+          <div class="feature-media" data-field="screenshot · Media">
             <img src="/images/paid-lp-2.png" alt="" loading="lazy">
           </div>
           <div class="feature-body">
             <p class="eyebrow">Web Production</p>
-            <h3 class="feature-title">Paid Landing Page Overhaul</h3>
-            <div class="stats">
+            <h3 class="feature-title" data-field="title · Short text">Paid Landing Page Overhaul</h3>
+            <div class="stats" data-field="metrics · Number (many)">
               <div><span class="stat-num">+46%</span><span class="stat-label">Conversions from leads, YoY</span></div>
               <div><span class="stat-num">+14%</span><span class="stat-label">Leads, YoY</span></div>
             </div>
@@ -71,14 +73,14 @@
             <a href="/projects/#production" class="feature-link">Read the case study<span class="sr-only">: Paid Landing Page Overhaul</span> <span aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
-        <article class="feature">
-          <div class="feature-media">
+        <article class="feature" data-type="caseStudy">
+          <div class="feature-media" data-field="screenshot · Media">
             <img src="/images/hero-contractors.png" alt="" loading="lazy">
           </div>
           <div class="feature-body">
             <p class="eyebrow">Design</p>
-            <h3 class="feature-title">US-Based Contractors</h3>
-            <div class="stats">
+            <h3 class="feature-title" data-field="title · Short text">US-Based Contractors</h3>
+            <div class="stats" data-field="metrics · Number (many)">
               <div><span class="stat-num">1.5 wks</span><span class="stat-label">From ask to launch, roughly</span></div>
               <div><span class="stat-num">0</span><span class="stat-label">New components for engineering</span></div>
             </div>
@@ -86,14 +88,14 @@
             <a href="/projects/#design" class="feature-link">Read the case study<span class="sr-only">: US-Based Contractors</span> <span aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
-        <article class="feature">
-          <div class="feature-media">
+        <article class="feature" data-type="caseStudy">
+          <div class="feature-media" data-field="screenshot · Media">
             <img src="/images/nyu-2.png" alt="" loading="lazy">
           </div>
           <div class="feature-body">
             <p class="eyebrow">Strategy</p>
-            <h3 class="feature-title">nyu.edu Student Refresh</h3>
-            <div class="stats">
+            <h3 class="feature-title" data-field="title · Short text">nyu.edu Student Refresh</h3>
+            <div class="stats" data-field="metrics · Number (many)">
               <div><span class="stat-num">7</span><span class="stat-label">Students in usability testing</span></div>
               <div><span class="stat-num">3</span><span class="stat-label">Structural approaches wireframed</span></div>
             </div>
@@ -112,14 +114,14 @@
         <p>Smaller launches from my time on the Justworks web team. Screenshots captured December 2026.</p>
       </div>
       <ul class="more-grid">
-        <li class="more-card">
-          <div class="more-img">
+        <li class="more-card" data-type="project">
+          <div class="more-img" data-field="screenshot · Media">
             <div class="mini-browser"><div class="mini-bar" aria-hidden="true"><span></span><span></span><span></span><div class="mini-url">justworks.com/partners</div></div>
             <div class="mini-view"><img src="/images/live/partners-thumb.jpg" alt="Top of the Justworks Partners microsite: dark blue hero reading "Together, We'll Drive SMB Client Success" with G2 award badges" width="800" height="600" loading="lazy"></div></div>
           </div>
           <div class="more-body">
             <p class="more-label">Justworks · Microsite</p>
-            <h3 class="more-title">Partners Microsite</h3>
+            <h3 class="more-title" data-field="title · Short text">Partners Microsite</h3>
             <p>Built Justworks' Partners microsite from the ground up, coordinating Design, Development, Brand, and Content on a net new web experience.</p>
             <p>Kept it moving through shifting development timelines and last-minute design changes near launch, without compromising the final product.</p>
             <div class="more-links">
@@ -128,14 +130,14 @@
             </div>
           </div>
         </li>
-        <li class="more-card">
-          <div class="more-img">
+        <li class="more-card" data-type="project">
+          <div class="more-img" data-field="screenshot · Media">
             <div class="mini-browser"><div class="mini-bar" aria-hidden="true"><span></span><span></span><span></span><div class="mini-url">justworks.com/platform/demo</div></div>
             <div class="mini-view"><img src="/images/live/platform-demo-thumb.jpg" alt="Top of the Justworks platform demo page: "Get a Closer Look at Our Platform" with Payroll, Benefits, Employee Onboarding, and Global Hiring demo buttons" width="800" height="600" loading="lazy"></div></div>
           </div>
           <div class="more-body">
             <p class="more-label">Justworks · Demo page</p>
-            <h3 class="more-title">Platform Demo Page</h3>
+            <h3 class="more-title" data-field="title · Short text">Platform Demo Page</h3>
             <p>A dedicated page giving top-of-funnel visitors a direct path to an interactive Navattic product tour, coordinated across Product Marketing, SEO, Design, Brand, and Content.</p>
             <p>I set up an analytics dashboard at launch. Within a week, early data pointed to strong interest in the Benefits demo, shaping what to test next.</p>
             <div class="more-links">
@@ -144,14 +146,14 @@
             </div>
           </div>
         </li>
-        <li class="more-card">
-          <div class="more-img">
+        <li class="more-card" data-type="project">
+          <div class="more-img" data-field="screenshot · Media">
             <div class="mini-browser"><div class="mini-bar" aria-hidden="true"><span></span><span></span><span></span><div class="mini-url">justworks.com/global-hiring-guides</div></div>
             <div class="mini-view"><img src="/images/live/global-hiring-guides-thumb.jpg" alt="Top of the Justworks Global Hiring Guides page: hero with a get started button and a searchable grid of country guides" width="800" height="600" loading="lazy"></div></div>
           </div>
           <div class="more-body">
             <p class="more-label">Justworks · Content series</p>
-            <h3 class="more-title">Global Hiring Guides</h3>
+            <h3 class="more-title" data-field="title · Short text">Global Hiring Guides</h3>
             <p>Country-specific hiring guides shipped with Content Marketing, SEO, Legal, Brand, and International Expansion.</p>
             <p>Countries were scoped two months ahead for legal accuracy and brand assets. Once approved, I built and QA'd 10 pages per country.</p>
             <div class="more-links">
@@ -164,12 +166,14 @@
     </div>
   </section>
 
-  <section id="about" class="section section-dark about">
+  <section id="about" class="section section-dark about" data-type="about">
     <div class="container">
-      <h2 class="heading-secondary">About Me</h2>
+      <h2 class="heading-secondary" data-field="heading · Short text">About Me</h2>
+      <div data-field="bio · Rich text">
       <p>I've spent my career on the web teams behind large, busy sites, first with NYU Digital Communications and then at Justworks. My job is turning a request into a page that launches on time, with Design, Brand, Content, SEO, and Legal aligned along the way.</p>
       <p>I work in both Contentful and AEM, and I care as much about the process behind a page as the page itself: clear owners, repeatable workflows, and QA that catches problems before launch. I hold an MS in Management of Technology and a BA in Computer Science from NYU, and I completed BrainStation's Product Design certificate in 2026.</p>
       <p>Outside of work, I follow emerging technology closely, especially how politics shapes it and is shaped by it.</p>
+      </div>
       <div class="about-links">
         <a href="mailto:carellano96@gmail.com" class="button-outline">Email me</a>
         <a href="https://www.linkedin.com/in/carlosarellano96/" class="button-outline">LinkedIn</a>
@@ -181,7 +185,10 @@
 <!--#footer-->
 <footer class="footer">
   <div class="container footer-row">
-    <a href="/" class="footer-logo">Carlos Arellano</a>
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Carlos Arellano</a>
+      <p class="footer-meta"><span class="pub-dot" aria-hidden="true"></span>Last published <time datetime="2026-12-17" id="last-published">Dec 17, 2026</time><span aria-hidden="true">·</span><span>Press <kbd>E</kbd> for Editor view</span></p>
+    </div>
     <ul class="footer-links">
       <li><a href="/">Home</a></li>
       <li><a href="/projects/">Projects</a></li>
@@ -193,5 +200,7 @@
 </footer>
 <!--/footer-->
 
+<button type="button" class="cms-toggle" aria-pressed="false" title="Show this page's content model (shortcut: E)"><span class="cms-dot" aria-hidden="true"></span>Editor view</button>
+<script src="/cms.js" defer></script>
 </body>
 </html>

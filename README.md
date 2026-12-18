@@ -5,7 +5,7 @@ Plain HTML/CSS, hosted on GitHub Pages. No build step.
 - `index.html` – Home
 - `projects/index.html` – /projects
 - `styles.css` – all styling
-- `images/` – site images (pulled once from Webflow by the "Fetch images" GitHub Action)
+- `images/` – site images
 - `CNAME` – custom domain for GitHub Pages
 
 Edit a file, commit to `main`, and Pages redeploys in about a minute.
