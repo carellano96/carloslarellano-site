@@ -497,3 +497,28 @@ h1, h2, h3, p { margin: 0; }
   .edit-mode .more-card.drop-after { box-shadow: 0 4px 0 0 var(--accent); }
 }
 .edit-mode .more-card[data-type]::after { content: "● " attr(data-type); }
+
+/* Editor view: revision history */
+.cms-history-open { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.cms-history { width: min(920px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow: auto; }
+.cms-history-grid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cms-versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; position: sticky; top: 0; }
+.cms-version { display: grid; gap: 2px; width: 100%; padding: 10px 12px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.cms-version:hover { border-color: var(--ink); }
+.cms-version[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); }
+.cms-version-id { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.cms-version[aria-pressed="true"] .cms-version-id { color: #1b2a9e; }
+.cms-version-title { font-family: var(--display); font-size: 16px; line-height: 1.25; }
+.cms-version-date { font-size: 13px; color: var(--muted); }
+.cms-version-shot { margin: 0; }
+.cms-version-shot img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(20, 22, 31, 0.12); background: var(--tint); }
+.cms-version-shot figcaption { margin-top: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.cms-restore-result { margin-top: 12px; }
+.cms-restore-msg { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #b42318; }
+.cms-history .cms-dialog-actions { gap: 8px; position: sticky; bottom: -28px; background: #fff; padding: 12px 0 0; }
+.cms-restore { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.cms-restore:disabled { background: #fff; color: var(--faint); border-color: var(--line); cursor: default; }
+@media (max-width: 700px) {
+  .cms-history-grid { grid-template-columns: minmax(0, 1fr); }
+  .cms-versions { position: static; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); overflow-x: auto; padding-bottom: 4px; }
+}

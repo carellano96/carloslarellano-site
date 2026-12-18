@@ -6,6 +6,7 @@
   var btn = document.querySelector('.cms-toggle');
   if (!btn) return;
 
+  function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) {} }
   function store(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function textOf(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
@@ -190,7 +191,7 @@
   bar.setAttribute('aria-label', 'Editor toolbar');
   bar.innerHTML =
     '<p class="cms-bar-status"><span class="cms-bar-dot" aria-hidden="true"></span><span class="cms-count" aria-live="polite"></span></p>' +
-    '<div class="cms-bar-actions"><button type="button" class="cms-discard" disabled>Discard</button>' +
+    '<div class="cms-bar-actions"><button type="button" class="cms-history-open">History</button><button type="button" class="cms-discard" disabled>Discard</button>' +
     '<button type="button" class="cms-publish">Publish</button></div>';
   document.body.appendChild(bar);
   var countEl = bar.querySelector('.cms-count');
@@ -257,7 +258,7 @@
       else { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); }
     });
     store('editorView', on ? '1' : '0');
-    if (on) hideHint(true);
+    if (on) { hideHint(true); track('editor_view_open'); }
   }
 
   // Text editing is plain text only. Formatting commands, dropped content and
@@ -350,6 +351,7 @@
   }
 
   function publish() {
+    track('editor_publish_attempt', { changes: changes().length });
     var list = dlg.querySelector('.cms-checks');
     var result = dlg.querySelector('.cms-result');
     var title = dlg.querySelector('#cms-dialog-title');
@@ -385,6 +387,88 @@
   }
   bar.querySelector('.cms-publish').addEventListener('click', publish);
 
+  // ---------- revision history ----------
+  // Snapshots of the real homepage at each milestone, rendered from the site's Git history.
+  var HIST_BASE = (function () { var sc = document.querySelector('script[src$="cms.js"]'); try { return new URL('images/history/', sc ? sc.src : location.href).href; } catch (e) { return '/images/history/'; } })();
+  var VERSIONS = [
+    { id: 'v5', date: 'Dec 18, 2026', title: 'Simpler highlights', note: 'One stat and one sentence per project, matching frames and labels everywhere, and this Editor view.', current: true },
+    { id: 'v4', date: 'Dec 17, 2026', title: 'Personal hero', note: 'A light hero with an intro, a new headline and a photo. The site starts to feel like a person.' },
+    { id: 'v3', date: 'Dec 16, 2026', title: 'Ink and ultramarine', note: 'Goodbye, yellow. A new palette, plus real page screenshots in More work.' },
+    { id: 'v2', date: 'Dec 15, 2026', title: 'Off Webflow, outcomes first', note: 'Rebuilt by hand as plain HTML. Work highlights now lead with results.' },
+    { id: 'v1', date: 'Apr 18, 2026', title: 'The Webflow era', note: 'The original design, last published from Webflow. Yellow everywhere.' }
+  ];
+  var hdlg = document.createElement('dialog');
+  hdlg.className = 'cms-dialog cms-history';
+  hdlg.setAttribute('aria-labelledby', 'cms-history-title');
+  hdlg.innerHTML =
+    '<p class="cms-dialog-kicker">Revision history \u00b7 Home</p>' +
+    '<h2 id="cms-history-title">Version history</h2>' +
+    '<div class="cms-history-grid">' +
+      '<ol class="cms-versions" aria-label="Published versions"></ol>' +
+      '<div class="cms-version-detail">' +
+        '<figure class="cms-version-shot"><img alt="" width="960" height="1200"><figcaption></figcaption></figure>' +
+        '<div class="cms-restore-result" aria-live="polite"></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cms-dialog-actions"><button type="button" class="cms-restore">Restore this version</button><button type="button" class="cms-close">Close</button></div>';
+  document.body.appendChild(hdlg);
+  var vlist = hdlg.querySelector('.cms-versions');
+  var vimg = hdlg.querySelector('.cms-version-shot img');
+  var vcap = hdlg.querySelector('.cms-version-shot figcaption');
+  var vresult = hdlg.querySelector('.cms-restore-result');
+  var restoreBtn = hdlg.querySelector('.cms-restore');
+  var selected = VERSIONS[0];
+  VERSIONS.forEach(function (v) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cms-version';
+    b.setAttribute('aria-pressed', 'false');
+    var tag = document.createElement('span'); tag.className = 'cms-version-id'; tag.textContent = v.id + (v.current ? ' \u00b7 Published' : '');
+    var t = document.createElement('span'); t.className = 'cms-version-title'; t.textContent = v.title;
+    var d = document.createElement('span'); d.className = 'cms-version-date'; d.textContent = v.date;
+    b.appendChild(tag); b.appendChild(t); b.appendChild(d);
+    b.addEventListener('click', function () { show(v); });
+    li.appendChild(b); vlist.appendChild(li);
+    v.btn = b;
+  });
+  function show(v) {
+    selected = v;
+    VERSIONS.forEach(function (x) { x.btn.setAttribute('aria-pressed', String(x === v)); });
+    vimg.src = HIST_BASE + v.id + '.jpg';
+    vimg.alt = 'The homepage as published on ' + v.date + ' (' + v.title + ')';
+    vcap.textContent = v.note;
+    vresult.textContent = '';
+    restoreBtn.disabled = !!v.current;
+    restoreBtn.textContent = v.current ? 'Current version' : 'Restore ' + v.id;
+  }
+  restoreBtn.addEventListener('click', function () {
+    var v = selected;
+    track('editor_restore_attempt', { version: v.id });
+    vresult.innerHTML = '<ol class="cms-checks"></ol><p class="cms-restore-msg"></p>';
+    var list = vresult.querySelector('.cms-checks'), msg = vresult.querySelector('.cms-restore-msg');
+    var steps = [['Fetching ' + v.id + ' from history', true], ['Comparing ' + v.id + ' with the published version', true], ['Requesting publish permission', false]];
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, i = 0;
+    restoreBtn.disabled = true;
+    (function next() {
+      if (i >= steps.length || !hdlg.open) return;
+      var s2 = steps[i++], li = document.createElement('li');
+      li.className = s2[1] ? 'ok' : 'deny';
+      li.innerHTML = '<span class="cms-check-icon" aria-hidden="true">' + (s2[1] ? '\u2713' : '\u2715') + '</span><span></span>';
+      li.lastChild.textContent = s2[0];
+      list.appendChild(li);
+      if (!s2[1]) {
+        msg.textContent = '403 \u00b7 Forbidden. Your role (Visitor) can\u2019t restore versions.' +
+          (v.id === 'v1' || v.id === 'v2' ? ' Also, nobody is bringing the yellow back.' : ' Only Carlos can roll back production.');
+        restoreBtn.disabled = false;
+        return;
+      }
+      setTimeout(next, reduce ? 0 : 420);
+    })();
+  });
+  hdlg.querySelector('.cms-close').addEventListener('click', function () { hdlg.close(); });
+  bar.querySelector('.cms-history-open').addEventListener('click', function () { track('editor_history_open'); show(VERSIONS[0]); hdlg.showModal(); VERSIONS[0].btn.focus(); });
+
   // ---------- toggle + shortcut ----------
   btn.addEventListener('click', function () { setEditing(!root.classList.contains('edit-mode')); });
   document.addEventListener('keydown', function (e) {
@@ -392,7 +476,7 @@
     if (e.key !== 'e' && e.key !== 'E') return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (dlg.open) return;
+    if (dlg.open || (typeof hdlg !== 'undefined' && hdlg.open)) return;
     setEditing(!root.classList.contains('edit-mode'));
   });
 
